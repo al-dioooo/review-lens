@@ -29,7 +29,7 @@ def test_initial_pypi_release_is_documented() -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "python -m pip install review-lens" in readme
     assert "These commands install local source" not in readme
-    assert "## [Unreleased]\n\n## [0.1.0] - 2026-07-16" in changelog
+    assert "## [Unreleased]\n\n## [0.1.0] - 2026-12-29" in changelog
     assert changelog.index("### Fixed") > changelog.index("## [0.1.0]")
 
 
