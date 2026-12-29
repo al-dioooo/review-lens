@@ -17,7 +17,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.28"
-          enable-cache: true
+          enable-cache: false
       - name: Verify release tag matches package version
         run: test "${{ github.event.release.tag_name }}" = "v$(uv version --short)"
       - name: Build distributions
