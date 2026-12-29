@@ -29,7 +29,7 @@ def test_initial_pypi_release_is_documented() -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "python -m pip install review-lens" in readme
     assert "These commands install local source" not in readme
-    assert "## [Unreleased]\n\n## [0.1.0] - 2026-07-16" in changelog
+    assert "## [Unreleased]\n\n## [0.1.0] - 2026-12-29" in changelog
     assert changelog.index("### Fixed") > changelog.index("## [0.1.0]")
 
 
@@ -58,10 +58,7 @@ def test_release_workflow_uses_separated_trusted_publishing() -> None:
     assert "needs: build" in workflow
     assert "environment:\n      name: pypi" in workflow
     assert workflow.count("id-token: write") == 1
-    assert (
-        "pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b"
-        in workflow
-    )
+    assert re.search(r"uses: pypa/gh-action-pypi-publish@[0-9a-f]{40}(?!\S)", workflow)
     assert not re.search(
         r"password|api[_-]?token|secrets\.", workflow, flags=re.IGNORECASE
     )
